@@ -26,6 +26,8 @@ class Machine:
                 self.accumulator = self.memory.get(self.accumulator, 0)
             case 5:
                 self.memory[operand] = self.accumulator
+            case 1:
+                self.memory[operand] = ~self.accumulator
             case _:
                 raise ValueError(f"неподдерживаемая команда A={opcode}")
 
