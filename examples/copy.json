@@ -1,0 +1,17 @@
+[
+  {"op": "load", "value": 7},
+  {"op": "write", "address": 20},
+  {"op": "load", "value": 18},
+  {"op": "write", "address": 21},
+  {"op": "load", "value": 42},
+  {"op": "write", "address": 22},
+  {"op": "load", "value": 20},
+  {"op": "read"},
+  {"op": "write", "address": 40},
+  {"op": "load", "value": 21},
+  {"op": "read"},
+  {"op": "write", "address": 41},
+  {"op": "load", "value": 22},
+  {"op": "read"},
+  {"op": "write", "address": 42}
+]
