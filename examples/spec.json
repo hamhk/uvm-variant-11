@@ -1,0 +1,6 @@
+[
+  {"op": "load", "value": 601},
+  {"op": "read"},
+  {"op": "write", "address": 582},
+  {"op": "not", "address": 683}
+]
