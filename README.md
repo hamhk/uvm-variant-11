@@ -3,7 +3,8 @@
 Ветку `stage-1-ir` можно запустить с Python 3.10+ из корня проекта.
 
 ```powershell
-python -m src.assembler examples/spec.json spec.bin --test
+.\run.bat assembler examples/spec.json spec.bin --test
+python -m unittest discover -s tests -v
 ```
 
 Вход представляет собой массив JSON. Поле `op` задаёт операцию.

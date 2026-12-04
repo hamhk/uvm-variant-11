@@ -14,7 +14,8 @@ def main():
     cli.add_argument("--test", action="store_true", help="показать поля A и B")
     args = cli.parse_args()
     try:
-        instructions = parse_program(args.source.read_text(encoding="utf-8-sig"))
+        source = args.source.read_text(encoding="utf-8-sig")
+        instructions = parse_program(source)
     except (OSError, ValueError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1
