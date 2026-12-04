@@ -68,21 +68,30 @@ class UvmTests(unittest.TestCase):
     def test_three_vectors(self):
         cases = {
             "vector-ascending": [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10],
-            "vector-bits": [-2, -4, -8, -16, -32, -64, -128, -256, -512, -1024],
-            "vector-mixed": [-602, -43, -1, -512, -9, -74, -901, -3, -17, -256],
+            "vector-bits": [
+                -2, -4, -8, -16, -32, -64, -128, -256, -512, -1024,
+            ],
+            "vector-mixed": [
+                -602, -43, -1, -512, -9, -74, -901, -3, -17, -256,
+            ],
         }
         for name, expected in cases.items():
             with self.subTest(name=name):
                 self.assertEqual(self.read_dump(name, 100, 109), expected)
 
     def test_maximum_operands_round_trip(self):
-        source = '[{"op":"load","value":1023},{"op":"write","address":2097151}]'
+        source = (
+            '[{"op":"load","value":1023},'
+            '{"op":"write","address":2097151}]'
+        )
         program = parse_program(source)
         self.assertEqual([decode(encode(item)) for item in program], program)
 
     def test_invalid_source(self):
         for source in (
-            "{}", '[{"op":"read","address":1}]', '[{"op":"load","value":true}]',
+            "{}",
+            '[{"op":"read","address":1}]',
+            '[{"op":"load","value":true}]',
             '[{"op":"load","value":1024}]', '[{"op":"not","address":2097152}]',
         ):
             with self.subTest(source=source), self.assertRaises(ValueError):
