@@ -38,7 +38,8 @@ def parse_instruction(item):
     operand = item.get(field)
     if field is not None:
         if type(operand) is not int or not 0 <= operand < (1 << bits):
-            raise ValueError(f"{field} должно быть целым от 0 до {(1 << bits)-1}")
+            maximum = (1 << bits) - 1
+            raise ValueError(f"{field} должно быть целым от 0 до {maximum}")
     return Instruction(opcode, operand)
 
 
